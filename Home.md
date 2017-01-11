@@ -31,18 +31,19 @@ data = z7.tif
 
 ## waterarea
 
-    SELECT 
-    way,"natural",waterway,landuse,amenity,coalesce(tags->'name:br',tags->'int_name',name) as name, tags->'basin' as basin, water 
-    FROM planet_osm_polygon
-    WHERE
-    (
-    waterway in ('riverbank')
-    or landuse in ('reservoir','water','basin','salt_pond') 
-    or "natural" in ('lake','water')
-    or amenity in ('swimming_pool')
-    or leisure in ('swimming_pool')
-    )
-    ORDER BY z_order,way_area desc
+	-- CREATE OR REPLACE VIEW water AS
+	SELECT 
+	osm_id, coalesce(tags->'name:br') as name, way 
+	FROM planet_osm_polygon
+	WHERE
+	(
+	waterway in ('riverbank')
+	or landuse in ('reservoir','water','basin','salt_pond') 
+	or "natural" in ('lake','water')
+	or amenity in ('swimming_pool')
+	or leisure in ('swimming_pool')
+	)
+	ORDER BY z_order,way_area desc
 
 
 # Admin layers
